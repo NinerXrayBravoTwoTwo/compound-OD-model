@@ -1723,7 +1723,7 @@
                 </table>
             </div>
             <div class="text-[10px] text-slate-300 mt-1">The radio buttons above choose the series and years that define the natural growth rate (T_d) used by the model. Substance columns overlap (one death can involve several drugs), so they do not add up to the total. Alcohol = DOH alcohol poisoning category: deaths where acute alcohol poisoning was a cause; does not include alcohol-related crashes, falls, or liver disease. DOH codes alcohol poisoning as ICD-10 X45, X65, Y15, which are outside its &ldquo;Any drug&rdquo; definition (X40&ndash;X44, X60&ndash;X64, X85, Y10&ndash;Y14), so these deaths are not counted in Total OD.</div>
-            <div class="text-[10px] text-slate-300 mt-1">*2025 preliminary, DOH Oct 12, 2026 (sum of quarterly counts); heroin quarters suppressed (&lt;10), 23 from DOH Mar 2026 table.</div>
+            <div class="text-[10px] text-slate-300 mt-1">*2025 preliminary, DOH Nov 9, 2026 (1-year rolling counts); quarterly heroin counts still suppressed (&lt;10).</div>
         </div>
 
         <br /><hr /><br />
@@ -1740,13 +1740,13 @@
         <p class="mb-3">
             Source: Washington State Department of Health (death certificates), &ldquo;Confirmed Overdose Deaths among Washington Residents,&rdquo; by year and substance, 2018–2025 &mdash;
             <a href="https://doh.wa.gov/data-and-statistical-reports/washington-tracking-network-wtn/opioids/overdose-dashboard" target="_blank" rel="noopener" class="link-amber">DOH Opioid and Drug Use Data Dashboard</a>.
-            Values are from DOH&rsquo;s <a href="https://doh.wa.gov/sites/default/files/Data/Auto-Uploads/Opioids/Overdose_Downloadable_Deaths.csv" target="_blank" rel="noopener" class="link-amber">downloadable overdose-deaths data</a> (statewide, annual counts; data file dated Oct. 12, 2026), which include DOH&rsquo;s March 2026 revision of 2024 (3,145 deaths; previously reported as a preliminary 3,086) and minor revisions to earlier years. <strong>*2025 is preliminary</strong>: the sum of DOH&rsquo;s 2025 quarterly counts in the same Oct. 12, 2026 file (total 2,932). DOH suppresses heroin quarters under 10, so the 2025 heroin value (23) is from DOH&rsquo;s March 16, 2026 table. 2025 values may change when DOH finalizes them.
+            Values are from DOH&rsquo;s <a href="https://doh.wa.gov/sites/default/files/Data/Auto-Uploads/Opioids/Overdose_Downloadable_Deaths.csv" target="_blank" rel="noopener" class="link-amber">downloadable overdose-deaths data</a> (statewide, 1-year rolling counts; data file dated Nov. 9, 2026), which include DOH&rsquo;s March 2026 revision of 2024 (3,145 deaths; previously reported as a preliminary 3,086) and minor revisions to earlier years. <strong>*2025 is preliminary</strong>: from the same Nov. 9, 2026 file&rsquo;s Statewide 1-year rolling counts (total 2,932, heroin 25). For unsuppressed series, those annual figures match the sum of 2025 quarterly counts (Any Drug 941/759/636/596). DOH still suppresses heroin quarters under 10; the 2025 heroin value is the annual rolling count, not a quarter sum. 2025 values may change when DOH finalizes them.
             Column names: Fentanyl = synthetic opioids; Oxy = prescription opioids other than fentanyl; Opiates = any opioid; Meth = psychostimulants; Alcohol = DOH &ldquo;Alcohol Poisoning&rdquo; category (2025 preliminary: 400). DOH alcohol poisoning category: deaths where acute alcohol poisoning was a cause; does not include alcohol-related crashes, falls, or liver disease. DOH codes alcohol poisoning as ICD-10 X45, X65, Y15, which are outside its &ldquo;Any drug&rdquo; definition (X40&ndash;X44, X60&ndash;X64, X85, Y10&ndash;Y14), so these deaths are not counted in Total OD.
         </p>
-        <img src="Washington_Overdose_death_2018-25.gif" alt="Verification graphic: Washington State overdose deaths by substance, 2018–2024 (DOH counts) with a 2025 compounding estimate made before DOH&rsquo;s preliminary 2025 counts, shown as a data table with a linear chart and a natural-log (ln) chart" class="img-responsive rounded mb-3" style="border: 1px solid #475569;" />
+        <img src="Washington_Overdose_death_2018-25.gif" alt="Verification graphic: Washington State overdose deaths by substance, 2018–2024 and preliminary 2025 (DOH counts) with a 2026 compounding projection, shown as a data table with a linear chart and a natural-log (ln) chart" class="img-responsive rounded mb-3" style="border: 1px solid #475569;" />
         <p class="text-center small">
             <a href="Washington_Overdose_death_2018-25.gif" target="_blank" class="link-amber">Open the verification graphic full size</a>
-            &middot; in this graphic the 2025 row is a compounding estimate from the 2018&ndash;2024 trend, not DOH data; the model now uses DOH&rsquo;s preliminary 2025 counts.
+            &middot; in this graphic the 2025 row is DOH&rsquo;s preliminary counts, except heroin is still shown as 23; the model now uses 25 from the Nov. 9, 2026 file. The 2026 row is a compounding projection from the 2018&ndash;2025 trend, not DOH data.
         </p>
 
     </div>
@@ -1803,7 +1803,7 @@
         let chartInstance = null;
         let chartAvailable = true;
 
-        const PRELIM_NOTE = '*2025 preliminary (DOH, Oct 12, 2026); heroin quarters suppressed, 23 from DOH Mar 2026 table';
+        const PRELIM_NOTE = '*2025 preliminary (DOH, Nov 9, 2026, 1-year rolling counts); quarterly heroin counts still suppressed';
         const isPrelim = (y) => PRELIMINARY_YEARS.includes(y);
         const yearLabel = (y) => isPrelim(y) ? `${y}*` : String(y);
         const byId = (id) => document.getElementById(id);
@@ -2194,7 +2194,7 @@ Annual growth rate:
 
 Note: a very long doubling time or half-life means the system is roughly in homeostasis (neither significantly growing nor decaying); the political time horizon is typically not useful beyond ~${STABLE_HORIZON_YEARS} years. This is a simplified illustrative model; the policy effects are assumptions, not measured effects.
 
-Data: Washington State Department of Health, confirmed overdose deaths among WA residents, 2018–2025 (DOH data dated Oct. 12, 2026; 2024 = 3,145 revised; 2025 preliminary = 2,932, sum of quarterly counts; 2025 heroin from DOH's Mar 16, 2026 table).
+Data: Washington State Department of Health, confirmed overdose deaths among WA residents, 2018–2025 (DOH data dated Nov. 9, 2026; 2024 = 3,145 revised; 2025 preliminary = 2,932, including heroin 25, from 1-year rolling counts).
 Generated: ${new Date().toLocaleDateString()}`;
         }
 
