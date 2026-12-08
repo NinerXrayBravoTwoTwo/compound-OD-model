@@ -1,9 +1,14 @@
 # Washington State Overdose Deaths • Interactive Policy Model
 
+**Can you save 1000 lives?**
+
+Adjust the policy levers to see how many deaths a change could prevent by 2029.
+
 A standalone, interactive web page that projects Washington State overdose deaths forward using the observed compounding (exponential) growth rate, with two policy sliders — *discourage addict migration / inflow* and *criminalize use & distribution* — that bend the curve.
 
 The data are statewide (Washington State residents), not Seattle-only, so the page is named `washington_overdose_model.html`. It was previously `seattle_overdose_model.html`; that name is now a small redirect page in the download, so old links and bookmarks keep working.
 
+- **Try it live:** <https://ninerxraybravotwotwo.github.io/compound-OD-model/washington_overdose_model.html>
 - **Source:** <https://github.com/NinerXrayBravoTwoTwo/compound-OD-model>
 - **Downloads:** the standalone `.zip` and `.tar.gz` are attached to each release: <https://github.com/NinerXrayBravoTwoTwo/compound-OD-model/releases/latest>
 
@@ -47,7 +52,7 @@ The page needs the other files next to it (`chart.umd.min.js`, `math-utils.js`, 
 
 ### Phones and tablets (iPhone, iPad, Android)
 
-Phones and tablets don't reliably let a downloaded web page load the other files in its folder, so the downloaded bundle is meant for computers. To use the model on a phone or tablet, you need a hosted copy (see the repository link at the top).
+Phones and tablets don't reliably let a downloaded web page load the other files in its folder, so the downloaded bundle is meant for computers. To use the model on a phone or tablet, open the hosted copy: [Try it live](https://ninerxraybravotwotwo.github.io/compound-OD-model/washington_overdose_model.html).
 
 ### Using the model
 
@@ -201,6 +206,7 @@ The source of truth is this GitHub repository: <https://github.com/NinerXrayBrav
 - Edit `washington_overdose_model.html` (page and model logic), `overdose-data.js` (data) or `math-utils.js` (math) in any text editor. The model constants are at the top of the main `<script>` in the `.html`; if you change them, update the "What the model does" section above.
 - The inlined Tailwind CSS is a purged build. If you use a utility class that isn't defined in the `<style>` block, add it (or regenerate the CSS), or it will silently do nothing.
 - After editing, test by opening the `.html` directly from disk and, if you embed it, inside an iframe. Then rebuild the archives.
+- GitHub Pages republishes the live copy automatically about a minute after each push to `main`.
 
 **Rebuild with the script** (run from the model folder; the archives go to `dist/`):
 
