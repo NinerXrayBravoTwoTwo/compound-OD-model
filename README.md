@@ -1,5 +1,9 @@
 # Washington State Overdose Deaths • Interactive Policy Model
 
+**Can you save 1000 lives?**
+
+Adjust the policy levers to see how many deaths a change could prevent by 2029.
+
 A standalone, interactive web page that projects Washington State overdose deaths forward using the observed compounding (exponential) growth rate, with two policy sliders — *discourage addict migration / inflow* and *criminalize use & distribution* — that bend the curve.
 
 The data are statewide (Washington State residents), not Seattle-only, so the page is named `washington_overdose_model.html`. It was previously `seattle_overdose_model.html`; that name is now a small redirect page in the download, so old links and bookmarks keep working.
