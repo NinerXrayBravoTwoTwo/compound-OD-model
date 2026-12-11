@@ -44,6 +44,9 @@
 //            heroin counts are still suppressed (<10). 2026 quarterly Any Drug counts in this
 //            file are 579 / 598 / 388 / 17; Q3 and Q4 appear incomplete, so 2026 is not added
 //            as a model year.
+//   2026-12: Fentanyl-vs-stimulants panel: 2016 and 2017 added for those two series only
+//            (see earlierYears below), and the preliminary 2026 quarterly counts (see
+//            quarters2026 below), both from the same Nov 9, 2026 CSV.
 
 window.OverdoseData = {
     // Data vintage (shown in the page's data-source note)
@@ -70,6 +73,37 @@ window.OverdoseData = {
         // (total 2,932 matches quarterly Any Drug counts 941+759+636+596). Quarterly heroin counts
         // remain suppressed (<10); 25 is the 2025 1-year rolling count in the same file.
     ],
+
+    // ---- Fentanyl vs. stimulants panel (2016-2025) ------------------------------------------
+    // 2018-2025 come from `records` above (fetty = DOH "Synthetic Opioids", meth = DOH
+    // "Psychostimulants"). 2016 and 2017 are added here for those two series only; the other
+    // columns are not needed by the panel, so they are not added to `records` (that would
+    // change the observed-data table and the model's year range).
+    //   Source for every value below: DOH Overdose_Downloadable_Deaths.csv, Date-Time Stamp
+    //   2026-11-09T18:23:00Z; Location = Statewide, Demographic = Overall / All,
+    //   Time Aggregation = "1 year rolling counts"; Drug Category = "Synthetic Opioids" (fetty)
+    //   and "Psychostimulants" (meth); Year = 2016 or 2017; column "Death Count".
+    earlierYears: [
+        { year: 2016, fetty: 91,  meth: 321 },   // CSV: Synthetic Opioids 2016 = 91;  Psychostimulants 2016 = 321
+        { year: 2017, fetty: 142, meth: 390 }    // CSV: Synthetic Opioids 2017 = 142; Psychostimulants 2017 = 390
+    ],
+
+    // Preliminary 2026 quarterly counts as of Nov 9, 2026 (not charted, not used in any rate).
+    // Source: same CSV and Statewide / Overall / All rows, Time Aggregation = "Quarterly counts",
+    // Year = 2026.1, 2026.2, 2026.3. Q3 is incomplete (the file is only ~5 weeks past quarter end).
+    // 2026.4: Synthetic Opioids 11 and Psychostimulants suppressed ("*"), too incomplete to show.
+    quarters2026: {
+        asOf: '2026-11-09',
+        fetty: [392, 401, 261],   // Synthetic Opioids 2026.1, 2026.2, 2026.3
+        meth:  [337, 321, 215]    // Psychostimulants  2026.1, 2026.2, 2026.3
+    },
+
+    // [{ year, fetty, meth }] for 2016-2025, oldest first.
+    getFentanylStimulantSeries() {
+        const later = this.records.map(r => ({ year: r.year, fetty: r.fetty, meth: r.meth }));
+        return this.earlierYears.map(r => ({ year: r.year, fetty: r.fetty, meth: r.meth })).concat(later)
+            .sort((x, y) => x.year - y.year);
+    },
 
     // All available years (for UI etc.)
     getYears() {

@@ -37,5 +37,39 @@ window.MathUtils = {
             r = Math.log(0.5) / -tdObj.td;
         }
         return baseline * Math.exp(years * r);
+    },
+
+    /**
+     * Compound annual rate between two values dt years apart: (v2 / v1)^(1/dt) - 1.
+     * Returns NaN if a value or dt is not positive.
+     */
+    CompoundRate(v1, v2, dt) {
+        if (!(v1 > 0) || !(v2 > 0) || !(dt > 0)) return NaN;
+        return Math.pow(v2 / v1, 1 / dt) - 1;
+    },
+
+    /**
+     * Doubling time (rate > 0) or half-life (rate < 0) in years for a compound annual rate:
+     * ln(2) / |ln(1 + rate)|. Returns { kind: 'double' | 'half' | 'flat' | 'none', years }.
+     * No "stable" cutoff is applied here; the caller decides how to show long times.
+     */
+    DoublingOrHalfLife(rate) {
+        if (!isFinite(rate) || rate <= -1) return { kind: 'none', years: NaN };
+        const l = Math.log(1 + rate);
+        if (Math.abs(l) < 1e-12) return { kind: 'flat', years: Infinity };
+        return { kind: l > 0 ? 'double' : 'half', years: Math.LN2 / Math.abs(l) };
+    },
+
+    /**
+     * When series S (currently s) would pass series F (currently f), if both keep compounding
+     * at their annual rates rS and rF: t = ln(f / s) / ln((1 + rS) / (1 + rF)), in years from
+     * the year of f and s. Only meaningful if f > s and rS > rF.
+     * Returns { status: 'already' | 'none' | 'future', years }.
+     */
+    CrossoverYears(f, s, rF, rS) {
+        if (!(f > 0) || !(s > 0) || !isFinite(rF) || !isFinite(rS)) return { status: 'none', years: NaN };
+        if (s >= f) return { status: 'already', years: 0 };
+        if (!(rS > rF)) return { status: 'none', years: Infinity };
+        return { status: 'future', years: Math.log(f / s) / Math.log((1 + rS) / (1 + rF)) };
     }
 };

@@ -1312,6 +1312,21 @@
             #note { margin-left: .75rem; margin-right: .75rem }
         }
         .chart-head, .chart-legend { flex-wrap: wrap; row-gap: .375rem }
+        /* Fentanyl vs. stimulants panel */
+        .fvs-chart-box { position: relative; height: 260px }
+        .fvs-swatch { display: inline-block; width: .75rem; height: .125rem; vertical-align: middle; margin-right: .375rem }
+        .fvs-table { width: 100%; font-size: .875rem; border-collapse: collapse }
+        .fvs-table th, .fvs-table td { padding: .4rem .5rem; text-align: right; font-variant-numeric: tabular-nums }
+        .fvs-table th:first-child, .fvs-table td:first-child { text-align: left; padding-left: 0; white-space: nowrap }
+        .fvs-table thead th { font-weight: 400; color: #94a3b8; font-size: .75rem; border-bottom: 1px solid #1e293b }
+        .fvs-table tr.fvs-group th { text-align: left; padding: .6rem 0 .2rem; font-size: .75rem; color: #cbd5e1; font-weight: 600; border-bottom: 0 }
+        .fvs-table tbody tr.fvs-row td { border-top: 1px solid #1e293b }
+        .fvs-note { font-size: .75rem; line-height: 1.4; color: #94a3b8 }
+        .fvs-note p + p { margin-top: .25rem }
+        #fvs-panel .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0 }
+        .fvs-proj { font-size: .875rem; line-height: 1.45; color: #e2e8f0 }
+        .fvs-proj strong { color: #fbbf24; font-weight: 600 }
+        .fvs-details summary { cursor: pointer; font-size: .75rem; color: #94a3b8 }
         @media (max-width: 400px) {
             .max-w-6xl.mx-auto.px-6 { padding-left: 1rem; padding-right: 1rem }
             .header-row { gap: .5rem }
@@ -1663,6 +1678,54 @@
                         </table>
                     </div>
                 </div>
+
+                <!-- Fentanyl vs. stimulants (statewide DOH counts, 2016-2025) -->
+                <section id="fvs-panel" class="bg-slate-900 border border-slate-800 rounded-3xl p-6 mt-6" aria-labelledby="fvs-title">
+                    <div class="chart-head flex items-center justify-between mb-4 px-1">
+                        <div>
+                            <h2 id="fvs-title" class="font-semibold">Fentanyl vs. stimulants</h2>
+                            <div class="text-xs text-slate-400">Washington State overdose deaths, 2016&ndash;2025* (DOH 1-year rolling counts)</div>
+                        </div>
+                        <div class="chart-legend flex items-center gap-x-4 text-xs">
+                            <div><span class="fvs-swatch" style="background:#fbbf24"></span><span class="text-slate-300">Fentanyl (synthetic opioids)</span></div>
+                            <div><span class="fvs-swatch" style="background:#38bdf8"></span><span class="text-slate-300">Stimulants (psychostimulants)</span></div>
+                        </div>
+                    </div>
+                    <div id="fvs-chart-unavailable" class="hidden text-xs text-amber-300 py-6 text-center">Chart unavailable (chart.umd.min.js did not load). The numbers below still work.</div>
+                    <div class="fvs-chart-box">
+                        <canvas id="fvs-chart" role="img" aria-label="Line chart of Washington State overdose deaths involving fentanyl (synthetic opioids) and stimulants (psychostimulants), 2016 to 2025. The same counts are listed under Show the yearly counts."></canvas>
+                    </div>
+
+                    <table class="fvs-table mt-4" aria-labelledby="fvs-title">
+                        <caption class="sr-only">Compound annual rate and doubling time or half-life for each series</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">Series</th>
+                                <th scope="col">Rate per year</th>
+                                <th scope="col">Doubling time / half-life</th>
+                            </tr>
+                        </thead>
+                        <tbody id="fvs-rate-tbody"><!-- Populated by JS --></tbody>
+                    </table>
+                    <div class="fvs-note mt-2">Rate = (V<sub>2</sub>/V<sub>1</sub>)<sup>1/&Delta;t</sup> &minus; 1 between the first and last year of the period. Doubling time (or half-life if the rate is negative) = ln&nbsp;2 / |ln(1 + rate)|. The first group follows the &ldquo;Growth rate from observed period&rdquo; choice above.</div>
+
+                    <p id="fvs-projection" class="fvs-proj mt-4" aria-live="polite"><!-- Populated by JS --></p>
+
+                    <details class="fvs-details mt-4">
+                        <summary>Show the yearly counts</summary>
+                        <table class="fvs-table mt-2" aria-label="Yearly counts of fentanyl and stimulant overdose deaths">
+                            <thead><tr><th scope="col">Year</th><th scope="col">Fentanyl</th><th scope="col">Stimulants</th></tr></thead>
+                            <tbody id="fvs-counts-tbody"><!-- Populated by JS --></tbody>
+                        </table>
+                    </details>
+
+                    <div class="fvs-note mt-4">
+                        <p><strong class="text-slate-300">Overlap:</strong> the categories overlap. One death can involve both fentanyl and a stimulant, so the two counts can&rsquo;t be added together, and subtracting one from the other doesn&rsquo;t give deaths involving only one drug.</p>
+                        <p><strong class="text-slate-300">Definitions:</strong> fentanyl = DOH &ldquo;Synthetic Opioids&rdquo; (mostly fentanyl); stimulants = DOH &ldquo;Psychostimulants&rdquo; (mostly methamphetamine; excludes cocaine).</p>
+                        <p id="fvs-footnote"><!-- Populated by JS --></p>
+                        <p>*2025 is preliminary. Source: Washington State Department of Health, Opioid and Drug Use Data Dashboard, statewide, all demographics, 1-year rolling counts (file dated <span id="fvs-asof">Nov 9, 2026</span>).</p>
+                    </div>
+                </section>
             </div>
         </div>
 
@@ -2125,6 +2188,133 @@
             });
         }
 
+        // ---- Fentanyl vs. stimulants panel --------------------------------------------------
+        // Statewide DOH counts, 2016-2025: fetty = "Synthetic Opioids", meth = "Psychostimulants".
+        // Data: overdose-data.js (getFentanylStimulantSeries, quarters2026). Math: math-utils.js.
+        // The first group of the rate table follows the page's "Growth rate from observed period"
+        // choice; the second group is a fixed "since the 2023 peak" reference (2023-2025).
+        const FVS_REFERENCE_PERIOD = { startYear: 2023, endYear: 2025, label: 'Since the 2023 peak' };
+        const FVS_SERIES = [
+            { key: 'fetty', name: 'Fentanyl', color: '#fbbf24' },
+            { key: 'meth',  name: 'Stimulants', color: '#38bdf8' }
+        ];
+        let fvsChartInstance = null;
+
+        const periodText = (a, b) => `${a}&ndash;${isPrelim(b) ? b + '*' : b}`;
+
+        function fvsTdCell(td) {
+            if (td.kind === 'double') return `<span class="text-amber-400">${td.years.toFixed(2)}</span> y <span class="text-[9px] text-slate-400">(doubling)</span>`;
+            if (td.kind === 'half')   return `<span class="text-emerald-400">${td.years.toFixed(2)}</span> y <span class="text-[9px] text-slate-400">(half-life)</span>`;
+            return '<span class="text-slate-400">&mdash;</span>';
+        }
+
+        // Rates and doubling time / half-life for both series over startYear..endYear.
+        function fvsStats(series, startYear, endYear) {
+            const a = series.find(r => r.year === startYear), b = series.find(r => r.year === endYear);
+            if (!a || !b || !(endYear > startYear)) return null;
+            const out = { startYear, endYear, end: b };
+            FVS_SERIES.forEach(s => {
+                const rate = window.MathUtils.CompoundRate(a[s.key], b[s.key], endYear - startYear);
+                out[s.key] = { rate, td: window.MathUtils.DoublingOrHalfLife(rate) };
+            });
+            out.cross = window.MathUtils.CrossoverYears(b.fetty, b.meth, out.fetty.rate, out.meth.rate);
+            return out;
+        }
+
+        function fvsRateRows(stats, groupLabel, periodLabelHtml) {
+            const head = `<tr class="fvs-group"><th colspan="3">${groupLabel} &middot; ${periodLabelHtml}</th></tr>`;
+            if (!stats) {
+                return head + `<tr class="fvs-row"><td colspan="3" class="text-slate-400" style="text-align:left">Not available for this period.</td></tr>`;
+            }
+            return head + FVS_SERIES.map(s => `<tr class="fvs-row"><td><span class="fvs-swatch" style="background:${s.color}"></span>${s.name}</td>` +
+                `<td class="font-medium">${fmtPct(1 + stats[s.key].rate)}</td><td>${fvsTdCell(stats[s.key].td)}</td></tr>`).join('');
+        }
+
+        // One neutral, clearly labeled projection sentence per period group.
+        function fvsProjectionText(stats) {
+            const lead = `<strong>Projection (rates from ${periodText(stats.startYear, stats.endYear)}):</strong> `;
+            const c = stats.cross;
+            if (c.status === 'future' && c.years <= 25) {
+                const year = Math.round(stats.endYear + c.years);
+                return lead + `at these rates, stimulant-involved deaths would pass fentanyl-involved deaths around ${year}.`;
+            }
+            if (c.status === 'future') return lead + 'at these rates, a crossover would be more than 25 years away, so none is projected.';
+            if (c.status === 'already') return lead + `stimulant-involved deaths are already at or above fentanyl-involved deaths in ${yearLabel(stats.endYear)}, so no crossover is projected.`;
+            return lead + 'no crossover is projected at these rates.';
+        }
+
+        function renderFvsPanel() {
+            if (!byId('fvs-panel') || !window.OverdoseData || !window.OverdoseData.getFentanylStimulantSeries) return;
+            const series = window.OverdoseData.getFentanylStimulantSeries();
+            const sel = fvsStats(series, modelState.startYear, modelState.endYear);
+            const ref = fvsStats(series, FVS_REFERENCE_PERIOD.startYear, FVS_REFERENCE_PERIOD.endYear);
+
+            byId('fvs-rate-tbody').innerHTML =
+                fvsRateRows(sel, 'Selected period', periodText(modelState.startYear, modelState.endYear)) +
+                fvsRateRows(ref, FVS_REFERENCE_PERIOD.label, periodText(FVS_REFERENCE_PERIOD.startYear, FVS_REFERENCE_PERIOD.endYear));
+
+            // Projection sentences: selected period first; the fixed reference period only if it is a different range.
+            const lines = [];
+            if (sel) lines.push(fvsProjectionText(sel));
+            if (ref && !(sel && sel.startYear === ref.startYear && sel.endYear === ref.endYear)) lines.push(fvsProjectionText(ref));
+            byId('fvs-projection').innerHTML = lines.join('<br>');
+
+            byId('fvs-counts-tbody').innerHTML = series.map(r =>
+                `<tr><td>${yearLabel(r.year)}</td><td>${r.fetty.toLocaleString()}</td><td>${r.meth.toLocaleString()}</td></tr>`).join('');
+
+            const q = window.OverdoseData.quarters2026;
+            if (q) {
+                const qs = (arr) => arr.map((v, i) => `Q${i + 1} ${v.toLocaleString()}${i === arr.length - 1 ? ' (incomplete)' : ''}`).join(', ');
+                byId('fvs-footnote').innerHTML = `<strong class="text-slate-300">Preliminary 2026 quarterly counts</strong> (DOH, as of Nov 9, 2026; preliminary and not charted): ` +
+                    `fentanyl ${qs(q.fetty)}; stimulants ${qs(q.meth)}. Q4 is too incomplete to show.`;
+            }
+
+            if (!chartAvailable) {
+                byId('fvs-chart').classList.add('hidden');
+                byId('fvs-chart-unavailable').classList.remove('hidden');
+                return;
+            }
+            const labels = series.map(r => yearLabel(r.year));
+            const lastIdx = series.length - 1;
+            const mk = (s) => ({
+                label: s.name, data: series.map(r => r[s.key]), borderColor: s.color, backgroundColor: s.color,
+                borderWidth: 3, tension: 0.2, pointRadius: 3, pointBackgroundColor: s.color, fill: false,
+                // the preliminary last year is drawn dashed
+                segment: { borderDash: (ctx) => (isPrelim(series[ctx.p1DataIndex].year) ? [6, 4] : undefined) }
+            });
+            if (fvsChartInstance) {
+                fvsChartInstance.data.labels = labels;
+                FVS_SERIES.forEach((s, i) => { fvsChartInstance.data.datasets[i].data = series.map(r => r[s.key]); });
+                fvsChartInstance.update();
+                return;
+            }
+            fvsChartInstance = new Chart(byId('fvs-chart'), {
+                type: 'line',
+                data: { labels, datasets: FVS_SERIES.map(mk) },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            mode: 'index',
+                            intersect: false,
+                            callbacks: {
+                                label: (ctx) => `${ctx.dataset.label}: ${Number(ctx.raw).toLocaleString()} deaths`,
+                                footer: (items) => (items.length && isPrelim(series[items[0].dataIndex].year)) ? '*2025 preliminary (DOH, Nov 9, 2026, 1-year rolling counts)' : ''
+                            }
+                        }
+                    },
+                    scales: {
+                        x: { grid: { color: '#334155', lineWidth: 0.5 }, ticks: { color: '#94a3b8', font: { size: 11 } } },
+                        y: { beginAtZero: true, grid: { color: '#334155', lineWidth: 0.5 },
+                             ticks: { color: '#94a3b8', font: { size: 11 }, callback: (val) => val.toLocaleString() } }
+                    },
+                    elements: { line: { borderJoinStyle: 'round' }, point: { hitRadius: 12 } }
+                }
+            });
+        }
+
         function resetSliders() {
             byId('migration-slider').value = 0;
             byId('enforcement-slider').value = 0;
@@ -2245,7 +2435,7 @@ Generated: ${new Date().toLocaleDateString()}`;
                 byId(id).addEventListener('input', updateUI);
             });
             document.querySelectorAll('input[name="base-period"], input[name="deaths-series"]').forEach(radio => {
-                radio.addEventListener('change', () => { if (applyBasePeriod()) updateUI(); });
+                radio.addEventListener('change', () => { if (applyBasePeriod()) { updateUI(); renderFvsPanel(); } });
             });
 
             // Keyboard: R resets (also while a slider/radio has focus), Esc closes the note.
@@ -2276,6 +2466,7 @@ Generated: ${new Date().toLocaleDateString()}`;
             populateObservedTable();
             setupListeners();
             updateUI();     // single initial render
+            renderFvsPanel();
             console.log('%c[Model] Interactive Washington overdose policy simulator initialized', 'color:#64748b');
         }
 
